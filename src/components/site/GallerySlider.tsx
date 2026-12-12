@@ -93,7 +93,7 @@ export function GallerySlider() {
                   className="block w-full cursor-zoom-in overflow-hidden rounded-2xl shadow-lift transition duration-500 hover:-translate-y-1 hover:shadow-soft"
                 >
                   <div className="aspect-[4/5] w-full">
-                    <img src={s.src} alt={s.alt} loading="lazy" className="h-full w-full object-cover transition duration-700 hover:scale-[1.04]" />
+                    <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" className="h-full w-full object-cover transition duration-700 hover:scale-[1.04]" />
                   </div>
                 </button>
               </div>
@@ -160,7 +160,7 @@ function Lightbox({ index, onChange, onClose }: { index: number; onChange: (i: n
         if (Math.abs(dx) > 48) go(dx < 0 ? 1 : -1);
       }}
     >
-      <img key={s.src} src={s.src} alt={s.alt} onClick={(e) => e.stopPropagation()}
+      <img key={s.src} src={s.src} alt={s.alt} width={s.width} height={s.height} onClick={(e) => e.stopPropagation()}
         className="max-h-[88vh] max-w-full rounded-xl object-contain shadow-lift animate-in fade-in duration-300" />
       <button type="button" onClick={onClose} aria-label={sr.gallery.close}
         className="absolute right-4 top-4 grid h-12 w-12 place-items-center rounded-full bg-card/90 text-primary-deep shadow-soft hover:bg-card">

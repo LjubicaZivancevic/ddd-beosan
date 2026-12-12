@@ -10,20 +10,35 @@ import { Reveal } from "@/components/site/Reveal";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { company, sr, tel } from "@/content/sr";
 
-const title = "Deratizacija, dezinsekcija i dezinfekcija 24/7 — Beo San D.D.D | Beograd i Srbija";
-const description = "Profesionalna deratizacija, dezinsekcija, dezinfekcija i fumigacija u Beogradu i celoj Srbiji. Dostupni 24/7, bezbedni preparati (Bayer, BASF, Syngenta). Pozovite 064/947-6677.";
+const title = sr.seo.title;
+const description = sr.seo.description;
+const shareImage = `${company.url}images/beo-san-share.jpg`;
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: company.name,
-  telephone: company.phones[0],
+  description,
+  url: company.url,
+  logo: `${company.url}images/deratizacije_beo_san_logo.webp`,
+  image: shareImage,
+  telephone: tel(company.phones[0]).replace("tel:", ""),
   email: company.email,
-  address: { "@type": "PostalAddress", addressLocality: company.city, addressCountry: "RS" },
-  areaServed: "Srbija",
+  address: { "@type": "PostalAddress", streetAddress: company.streetAddress, addressLocality: company.city, addressCountry: "RS" },
+  areaServed: { "@type": "Country", name: "Srbija" },
   openingHours: "Mo-Su 00:00-24:00",
   sameAs: [company.social.instagram, company.social.facebook],
-  makesOffer: sr.services.items.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title } })),
+  makesOffer: sr.services.items.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, description: s.text, areaServed: "Srbija" } })),
+};
+
+// Requested FAQ markup mirrors the visible answers; it does not promise rich results.
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: sr.faq.items.map((item) => ({
+    "@type": "Question", name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
 };
 
 export const Route = createFileRoute("/")({
@@ -36,9 +51,20 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "sr_RS" },
+      { property: "og:url", content: company.url },
+      { property: "og:image", content: shareImage },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: shareImage },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
+    links: [{ rel: "canonical", href: company.url }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(jsonLd) },
+      { type: "application/ld+json", children: JSON.stringify(faqJsonLd) },
+    ],
   }),
   component: Index,
 });
@@ -68,7 +94,7 @@ function Index() {
       <main>
         {/* HERO */}
         <section id="pocetna" className="relative isolate overflow-hidden bg-primary-deep">
-          <img src="/images/beo_san_prevoz.jpg" alt="Službeno vozilo Beo San D.D.D ispred stambenog objekta u Beogradu" fetchPriority="high"
+          <img src="/images/beo_san_prevoz.webp" alt="Službeno vozilo Beo San D.D.D ispred stambenog objekta u Beogradu" fetchPriority="high" width={739} height={969}
             className="absolute inset-0 -z-10 h-full w-full object-cover object-[70%_center] opacity-45 lg:left-auto lg:w-[55%] lg:opacity-100" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-primary-deep via-primary-deep/90 to-primary-deep/40 lg:via-primary-deep lg:via-45% lg:to-transparent" />
           <div className="mx-auto grid min-h-[100svh] max-w-7xl items-center px-5 pb-16 pt-32 lg:grid-cols-12 lg:px-8">
@@ -92,10 +118,10 @@ function Index() {
         <section id="o-nama" className="py-24 lg:py-32">
           <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-2 lg:px-8">
             <Reveal className="relative">
-              <img src="/images/tim_beo_san.jpg" alt="Tim Beo San D.D.D u zaštitnoj opremi spreman za dezinfekciju" loading="lazy"
+              <img src="/images/tim_beo_san.webp" alt="Tim Beo San D.D.D u zaštitnoj opremi spreman za dezinfekciju" width={739} height={714} loading="lazy"
                 className="aspect-[4/3.6] w-full rounded-2xl object-cover shadow-lift" />
               <div className="absolute -bottom-6 left-6 flex items-center gap-3 rounded-xl bg-card p-4 pr-6 shadow-lift">
-                <img src="/images/deratizacije_beo_san_logo.jpg" alt="" className="h-12 w-12 rounded-full object-cover" loading="lazy" />
+                <img src="/images/deratizacije_beo_san_logo.webp" alt="" width={48} height={48} className="h-12 w-12 rounded-full object-cover" loading="lazy" />
                 <div><p className="font-display font-bold text-primary-deep">{company.name}</p><p className="text-sm text-muted-foreground">{company.city}</p></div>
               </div>
             </Reveal>
@@ -223,6 +249,21 @@ function Index() {
           </div>
         </section>
 
+        {/* FAQ */}
+        <section id="cesta-pitanja" className="bg-secondary py-24 lg:py-32">
+          <div className="mx-auto max-w-7xl px-5 lg:px-8">
+            <SectionHead eyebrow={sr.faq.eyebrow} title={sr.faq.title} />
+            <div className="mt-12 grid gap-4">
+              {sr.faq.items.map((item) => (
+                <details key={item.question} className="rounded-xl border border-border bg-card p-6">
+                  <summary className="cursor-pointer font-display text-lg font-semibold text-primary-deep">{item.question}</summary>
+                  <p className="mt-4 leading-relaxed text-muted-foreground">{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* CTA */}
         <section className="px-5 lg:px-8" aria-labelledby="cta-title">
           <Reveal className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-primary px-6 py-16 text-center sm:px-12 lg:py-20">
@@ -257,7 +298,7 @@ function Index() {
       <footer className="bg-primary-deep text-primary-deep-foreground">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
           <div>
-            <img src="/images/deratizacije_beo_san_logo.jpg" alt={`${company.name} logo`} className="h-20 w-20 rounded-full bg-card object-cover" loading="lazy" />
+            <img src="/images/deratizacije_beo_san_logo.webp" alt={`${company.name} logo`} width={80} height={80} className="h-20 w-20 rounded-full bg-card object-cover" loading="lazy" />
             <p className="mt-5 text-sm leading-relaxed text-primary-deep-foreground/70">{sr.footer.text}</p>
           </div>
           <FooterCol title={sr.footer.nav}>{sr.nav.map((n) => <li key={n.id}><a href={`#${n.id}`} className="hover:text-primary-deep-foreground">{n.label}</a></li>)}</FooterCol>

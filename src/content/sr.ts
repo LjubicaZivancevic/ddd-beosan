@@ -2,6 +2,8 @@
 export const company = {
   name: "Beo San D.D.D",
   city: "Beograd",
+  url: "https://beosanddd.rs/",
+  streetAddress: "Jovana Jovanovića Zmaja 44",
   phones: ["064/947-6677", "064/5151-532"] as const,
   email: "ddd.beosan@gmail.com",
   hours: "Dostupni smo 24/7 — svakog dana u nedelji",
@@ -19,6 +21,10 @@ export const tel = (p: string) => "tel:+381" + p.replace(/\D/g, "").replace(/^0/
 export const wa = () => `https://wa.me/${company.whatsapp.number}?text=${encodeURIComponent(company.whatsapp.message)}`;
 
 export const sr = {
+  seo: {
+    title: "Deratizacija Beograd | Beo San D.D.D",
+    description: "Deratizacija, dezinsekcija i dezinfekcija u Beogradu i celoj Srbiji. Dostupni 24/7. Pozovite Beo San D.D.D: 064/947-6677.",
+  },
   nav: [
     { id: "pocetna", label: "Početna" },
     { id: "o-nama", label: "O nama" },
@@ -28,7 +34,7 @@ export const sr = {
   ],
   hero: {
     eyebrow: "DDD usluge · Beograd i cela Srbija",
-    title: "Profesionalna deratizacija, dezinsekcija i dezinfekcija",
+    title: "Deratizacija, dezinsekcija i dezinfekcija u Beogradu",
     text: "Pouzdano rešavamo probleme sa glodarima, insektima i mikroorganizmima u domovima, poslovnim prostorima i industrijskim objektima — temeljno, diskretno i uz pažljivo odabrane tretmane.",
     call: "Pozovite nas",
     offer: "Zatražite ponudu",
@@ -47,7 +53,7 @@ export const sr = {
   services: {
     eyebrow: "Naše usluge",
     title: "Kompletne DDD usluge na jednom mestu",
-    more: "Saznajte više",
+    more: "Zatražite ponudu",
     items: [
       { key: "deratizacija", title: "Deratizacija", text: "Profesionalna kontrola i prevencija pojave miševa i pacova u stambenim i poslovnim objektima, uz postavljanje zaštićenih mamaka i redovan nadzor." },
       { key: "dezinsekcija", title: "Dezinsekcija", text: "Eliminacija bubašvaba, mrava, komaraca, muva, stenica i svih ostalih insekata — tretmanima prilagođenim vrsti insekta i prostoru." },
@@ -77,12 +83,12 @@ export const sr = {
     open: "Otvori fotografiju",
     close: "Zatvori",
     slides: [
-      { src: "/images/beosan.jpg", alt: "Ekipa Beo San D.D.D u zaštitnim odelima ispred stambene zgrade", caption: "Intervencija u stambenom naselju" },
-      { src: "/images/beosan1.jpg", alt: "Saradnik u zaštitnom odelu ispred reprezentativnog objekta", caption: "Dezinfekcija reprezentativnih objekata" },
-      { src: "/images/ddd.jpg", alt: "Dezinfekcija televizijskog studija", caption: "Dezinfekcija TV studija" },
-      { src: "/images/preparati.jpg", alt: "Priprema preparata u laboratoriji", caption: "Pažljiv odabir preparata" },
-      { src: "/images/preparati2.jpg", alt: "Rad sa preparatima u laboratoriji", caption: "Kontrolisana priprema sredstava" },
-      { src: "/images/preparati3.jpg", alt: "Laboratorijska priprema tretmana", caption: "Laboratorijska priprema tretmana" },
+      { src: "/images/beosan.webp", width: 828, height: 817, alt: "Ekipa Beo San D.D.D u zaštitnim odelima ispred stambene zgrade", caption: "Intervencija u stambenom naselju" },
+      { src: "/images/beosan1.webp", width: 828, height: 1013, alt: "Saradnik u zaštitnom odelu ispred reprezentativnog objekta", caption: "Dezinfekcija reprezentativnih objekata" },
+      { src: "/images/ddd.webp", width: 828, height: 989, alt: "Dezinfekcija televizijskog studija", caption: "Dezinfekcija TV studija" },
+      { src: "/images/preparati.webp", width: 828, height: 1011, alt: "Priprema preparata u laboratoriji", caption: "Pažljiv odabir preparata" },
+      { src: "/images/preparati2.webp", width: 828, height: 1019, alt: "Rad sa preparatima u laboratoriji", caption: "Kontrolisana priprema sredstava" },
+      { src: "/images/preparati3.webp", width: 828, height: 1007, alt: "Laboratorijska priprema tretmana", caption: "Laboratorijska priprema tretmana" },
     ],
   },
   why: {
@@ -102,6 +108,17 @@ export const sr = {
     title: "Za domove, firme i ustanove",
     text: "Radimo u objektima različite namene — od stanova do proizvodnih pogona.",
     items: ["Stambeni objekti i kuće", "Restorani i hoteli", "Prehrambena industrija", "Magacini i proizvodni pogoni", "Poslovni prostori", "Zdravstvene i obrazovne ustanove"],
+  },
+  faq: {
+    eyebrow: "Česta pitanja",
+    title: "Odgovori na pitanja o DDD uslugama",
+    items: [
+      { question: "Gde pružate usluge deratizacije, dezinsekcije i dezinfekcije?", answer: "Beo San D.D.D pruža DDD usluge u Beogradu i na teritoriji cele Srbije, u stambenim, poslovnim i industrijskim objektima." },
+      { question: "Da li ste dostupni za pozive noću i vikendom?", answer: "Da. Naš tim je dostupan 24 sata dnevno, 7 dana u nedelji. Pozovite 064/947-6677 ili 064/5151-532 da dogovorimo intervenciju." },
+      { question: "Koje štetočine suzbijate?", answer: "Deratizacijom suzbijamo miševe i pacove, a dezinsekcijom bubašvabe, mrave, komarce, muve, stenice i druge insekte. Tretman prilagođavamo vrsti problema i prostoru." },
+      { question: "Kako birate preparate za tretman?", answer: "Preparati i način primene biraju se prema nameni objekta i konkretnom problemu. Koristimo sredstva proizvođača Bayer, BASF, Pest Experts, Syngenta i Duochem, sa odgovarajućim rešenjima i MSDS bezbednosnim listovima." },
+      { question: "Kako mogu da dobijem ponudu?", answer: "Pozovite nas, pišite na WhatsApp ili pošaljite upit putem kontakt forme. Opišite problem i prostor kako bismo predložili odgovarajući tretman i ponudu." },
+    ],
   },
   cta: {
     title: "Potrebno vam je pouzdano DDD rešenje?",

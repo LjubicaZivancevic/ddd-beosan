@@ -8,17 +8,19 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import type { ConfigEnv } from "vite";
 
 // Netlify sets NETLIFY=true during its builds. Load its adapter only there: importing it
 // in the Lovable preview initializes Netlify's serverless runtime and crashes config loading.
 const isNetlify = process.env["NETLIFY"] === "true";
 
-export default defineConfig(async () => {
+export default async (env: ConfigEnv) => {
   const netlifyPlugin = isNetlify
     ? (await import("@netlify/vite-plugin-tanstack-start")).default()
     : null;
 
-  return {
+  // Pass wrapper options as an object: its callback form only accepts raw Vite options.
+  return defineConfig({
     tanstackStart: {
       // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
       // nitro/vite builds from this
@@ -30,5 +32,5 @@ export default defineConfig(async () => {
       prerender: { enabled: true, autoStaticPathsDiscovery: false },
     },
     ...(netlifyPlugin ? { nitro: false as const, plugins: [netlifyPlugin] } : {}),
-  };
-});
+  })(env);
+};
